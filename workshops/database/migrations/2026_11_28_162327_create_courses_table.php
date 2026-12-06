@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -10,12 +11,23 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+
             $table->string('name');
-            $table->text('description')->nullable();
-            $table->unsignedInteger('duration');
+
+            $table->string('description');
+
+            $table->integer('duration');
+
             $table->decimal('fee', 10, 2);
-            $table->enum('difficulty', ['easy', 'medium', 'hard']);
-            $table->boolean('is_active')->default(true);
+
+            $table->enum('difficulty', [
+                'Easy',
+                'Medium',
+                'Hard'
+            ]);
+
+            $table->boolean('is_active');
+
             $table->timestamps();
         });
     }

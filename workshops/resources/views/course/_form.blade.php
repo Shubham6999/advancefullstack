@@ -15,7 +15,7 @@
 <div class="form-group">
     <label for="difficulty">Difficulty</label>
     <select id="difficulty" name="difficulty">
-        @foreach(['easy', 'medium', 'hard'] as $level)
+        @foreach(['Easy', 'Medium', 'Hard'] as $level)
             <option value="{{ $level }}" @selected(old('difficulty', $course->difficulty) === $level)>
                 {{ $level }}
             </option>

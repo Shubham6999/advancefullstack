@@ -1,38 +1,40 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institute</a>
+<nav class="bg-gray-900 px-4 py-3 text-white sm:px-6">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <a href="{{ url('/') }}" class="text-lg font-semibold text-white">Training Institute</a>
 
-    <div>
+        <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
         @auth
             <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+               class="rounded px-3 py-2 text-sm hover:bg-gray-700 {{ request()->routeIs('students.*') ? 'bg-gray-700' : '' }}">
                 Students
             </a>
 
             <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+               class="rounded px-3 py-2 text-sm hover:bg-gray-700 {{ request()->routeIs('courses.*') ? 'bg-gray-700' : '' }}">
                 Courses
             </a>
 
-            <span>Welcome, {{ auth()->user()->name }}</span>
+            <span class="px-1 text-sm text-gray-300">Welcome, {{ auth()->user()->name }}</span>
 
             <form method="POST"
                   action="{{ route('logout') }}"
-                  style="display: inline;">
+                  class="inline">
                 @csrf
-                <button type="submit">Logout</button>
+                <button type="submit" class="cursor-pointer rounded px-3 py-2 text-sm hover:bg-gray-700">Logout</button>
             </form>
         @endauth
 
         @guest
             <a href="{{ route('register') }}"
-               class="{{ request()->routeIs('register') ? 'active' : '' }}">
+               class="rounded px-3 py-2 text-sm hover:bg-gray-700 {{ request()->routeIs('register') ? 'bg-gray-700' : '' }}">
                 Register
             </a>
 
             <a href="{{ route('login') }}"
-               class="{{ request()->routeIs('login') ? 'active' : '' }}">
+               class="rounded px-3 py-2 text-sm hover:bg-gray-700 {{ request()->routeIs('login') ? 'bg-gray-700' : '' }}">
                 Login
             </a>
         @endguest
+        </div>
     </div>
 </nav>

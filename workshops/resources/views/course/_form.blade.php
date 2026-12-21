@@ -12,21 +12,21 @@
 <x-form-input name="fee" label="Fee" type="number" step="0.01" min="0"
               :value="$course->fee" />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
-    <select id="difficulty" name="difficulty">
-        @foreach(['easy', 'medium', 'hard'] as $level)
+<div class="mb-4">
+    <label for="difficulty" class="mb-2 block text-sm font-medium text-gray-700">Difficulty</label>
+    <select id="difficulty" name="difficulty" class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+        @foreach(['Easy', 'Medium', 'Hard'] as $level)
             <option value="{{ $level }}" @selected(old('difficulty', $course->difficulty) === $level)>
                 {{ $level }}
             </option>
         @endforeach
     </select>
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-4 flex items-center gap-2">
     <input type="hidden" name="is_active" value="0">
     <input type="checkbox" id="is_active" name="is_active" value="1"
            @checked(old('is_active', $course->is_active))>
